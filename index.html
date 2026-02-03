@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaHome Fish Store</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:#f0faff;color:#033}
+header{background:linear-gradient(to right,#0096c7,#00b4d8);color:white;padding:20px 40px;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white;margin-left:20px;text-decoration:none;font-weight:bold}
+nav a:hover{text-decoration:underline}
+.hero{text-align:center;padding:80px 20px;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;color:white}
+.hero h1{font-size:45px}
+.hero p{font-size:18px;margin:15px 0}
+.hero button{padding:12px 30px;border:none;border-radius:25px;background:#00b4d8;color:white;font-size:16px}
+.products{padding:50px;text-align:center}
+.products h2{color:#0077b6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:15px;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);transition:0.3s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:160px;border-radius:10px;object-fit:cover}
+.card h3{color:#0077b6}
+.card button{padding:8px 20px;border:none;border-radius:20px;background:#0096c7;color:white}
+.cart{background:#caf0f8;padding:30px;margin:40px;border-radius:15px}
+form{background:white;padding:30px;margin:40px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+input,textarea{width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc}
+form button{padding:10px 25px;border:none;background:#0077b6;color:white;border-radius:20px}
+footer{background:#003049;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h2>🐠 AquaHome Fish Store</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Fishes</a>
+<a href="#cart">Cart</a>
+<a href="#order">Order</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Live Aquarium Fishes for Your Home</h1>
+<p>Healthy fishes delivered safely to your doorstep</p>
+<button onclick="alert('Welcome to AquaHome Store!')">Shop Now</button>
+</section>
+
+<section class="products" id="products">
+<h2>Our Aquarium Fishes</h2><br>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5"><h3>Gold Fish</h3><p>₹150</p><button onclick="addToCart('Gold Fish - ₹150')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1548095115-45697e6f6fbb"><h3>Guppy Fish</h3><p>₹80</p><button onclick="addToCart('Guppy Fish - ₹80')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1604908177522-4296c1b5db2b"><h3>Betta Fish</h3><p>₹200</p><button onclick="addToCart('Betta Fish - ₹200')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1595433707802-9f43bcd27c7b"><h3>Angel Fish</h3><p>₹250</p><button onclick="addToCart('Angel Fish - ₹250')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1544943910-4c1dc44aab44"><h3>Koi Fish</h3><p>₹300</p><button onclick="addToCart('Koi Fish - ₹300')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb"><h3>Flowerhorn</h3><p>₹500</p><button onclick="addToCart('Flowerhorn - ₹500')">Add to Cart</button></div>
+</div>
+</section>
+
+<section class="cart" id="cart">
+<h2>Your Cart</h2>
+<ul id="cartList"></ul>
+</section>
+
+<section id="order">
+<form>
+<h2>Order Your Fish</h2>
+<input type="text" placeholder="Your Name" required>
+<input type="text" placeholder="Phone Number" required>
+<textarea placeholder="Delivery Address" required></textarea>
+<button type="submit">Place Order</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 AquaHome Fish Store | Live Fish Delivery with Care 🐟</p>
+<a href="https://wa.me/919876543210" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)">💬 Order on WhatsApp</a>
+
+<footer>
+
+<script>
+function addToCart(item){
+let li=document.createElement('li');
+li.textContent=item;
+document.getElementById('cartList').appendChild(li);
+}
+</script>
+</body>
+</html>
